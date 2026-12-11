@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kinich & Ajaw: Natlan Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrapper">
+  <canvas id="gameCanvas" width="900" height="520"></canvas>
+
+  <!-- Компактная верхняя панель -->
+  <div id="hud">
+    <div class="hud-pill">
+      <span>ОЧКИ: <span id="score-display" class="score-val">0</span></span>
+      <span>|</span>
+      <div class="jump-dots" id="jump-dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <span id="shield-badge" style="display:none;color:#00e5ff;">🛡️</span>
+    </div>
+
+    <div id="boss-hud">
+      <div class="bar-row">
+        <span style="color:#ff7043;">КОЛОСС</span>
+        <div class="bar-bg"><div id="boss-hp-fill"></div></div>
+      </div>
+      <div class="bar-row">
+        <span style="color:#76ff03;">ФЛОГИСТОН</span>
+        <div class="bar-bg"><div id="phlogiston-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Диалоги героев Натлана и таймстопа -->
+  <div id="dialogue-box">
+    <div id="dialogue-speaker">Ахав</div>
+    <div id="dialogue-text">...</div>
+  </div>
+
+  <!-- Кнопка QTE уворота -->
+  <button id="btn-dodge">⚡ УВОРОТ И РАССЕЧЕНИЕ!</button>
+
+  <!-- Нижние кнопки управления -->
+  <div id="controls">
+    <button class="ctrl-btn" id="btn-slide">⬇ ПОДКАТ / ВНИЗ</button>
+    <button class="ctrl-btn" id="btn-skill">🔥 УДАР АХАВА (E)</button>
+    <button class="ctrl-btn" id="btn-jump">⬆ ПРЫЖОК (x3)</button>
+  </div>
+
+  <!-- Стартовый экран с вводом ника -->
+  <div id="start-screen" class="overlay">
+    <h1>KINICH & AJAW: NATLAN RUN</h1>
+    <p>Прыгай (до 3 раз в воздухе), делай подкат, собирай баффы и одолей Обсидианового Колосса на 1000 очках!</p>
+    
+    <div class="nick-box">
+      <input type="text" id="player-nick" maxlength="15" placeholder="Введи свой ник..." autocomplete="off">
+    </div>
+
+    <div class="diff-row">
+      <button class="diff-btn" data-diff="0.85">Лёгкий</button>
+      <button class="diff-btn active" data-diff="1.0">Норма</button>
+      <button class="diff-btn" data-diff="1.22">Натлан Хард</button>
+    </div>
+
+    <div class="menu-actions">
+      <button class="primary-btn" id="btn-start">ИГРАТЬ</button>
+      <button class="secondary-btn" id="btn-open-lb">🏆 ТОП ИГРОКОВ</button>
+    </div>
+  </div>
+
+  <!-- Экран выбора баффа -->
+  <div id="buff-screen" class="overlay" style="display:none;">
+    <h1 id="buff-title">ВЫБЕРИ БЛАГОСЛОВЕНИЕ</h1>
+    <p id="buff-timer">Автовыбор через: 20с (разблокировка через 3с)</p>
+    <div id="buff-cards"></div>
+  </div>
+
+  <!-- Экран конца забега -->
+  <div id="end-screen" class="overlay" style="display:none;">
+    <h1 id="end-title">ИГРА ОКОНЧЕНА</h1>
+    <p id="end-desc">Счёт: 0</p>
+    <p id="save-status" class="status-note">Сохранение рекорда...</p>
+    <div class="menu-actions">
+      <button class="primary-btn" id="btn-restart">ЗАНОВО</button>
+      <button class="secondary-btn" id="btn-end-lb">🏆 ТАБЛИЦА ЛИДЕРОВ</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно таблицы лидеров -->
+  <div id="lb-screen" class="overlay" style="display:none;">
+    <h1>🏆 ЛУЧШИЕ ОХОТНИКИ НАТЛАНА</h1>
+    <div id="lb-list" class="lb-container">
+      <p>Загрузка результатов...</p>
+    </div>
+    <button class="primary-btn" id="btn-close-lb" style="margin-top:14px;">ЗАКРЫТЬ</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

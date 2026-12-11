@@ -1,4 +1,6 @@
-const FIREBASE_URL = "https://firebasedatabase.app";
+const DB_HOST = "kinich-6628b-default-rtdb.europe-west1.firebasedatabase.app";
+const FIREBASE_URL = "https://" + DB_HOST + "/scores";
+
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
